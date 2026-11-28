@@ -28,14 +28,11 @@
     </div>
 
     <div class="categories">
-      <select name="category" id="category">
-        <option value="allSurveys">All Surveys</option>
-        <option value="teamActivities">Team Activities</option>
-        <option value="healthAndWellness">Health & Wellness</option>
-        <option value="gamingAndEntertainment">Gaming & Entertainment</option>
-        <option value="educationAndLearning">Education & Learning</option>
-        <option value="lifestyleAndPreferences">Lifestyle & Preferences</option>
-        <option value="technologyAndInnovation">Technology & Innovation</option>
+      <select name="category" id="category" (change)="onCategoryChange($event)">
+        <option value="all">All Surveys</option>
+        @for (category of categories(); track category) {
+          <option [value]="category">{{ category }}</option>
+        }
       </select>
     </div>
   </section>

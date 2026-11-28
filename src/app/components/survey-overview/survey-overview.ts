@@ -17,13 +17,23 @@ export class SurveyOverview {
   expiringSurveys = signal<any[]>([]);
   activeSurveys = signal<any[]>([]);
   expiredSurveys = signal<any[]>([]);
+  selectedCategory = signal<string>("all");
 
   displayedSurveys = computed(() => {
-    if (this.selectedTab() === "active") {
-      return this.activeSurveys();
+    const surveys = this.selectedTab() === "active" ? this.activeSurveys() : this.expiredSurveys();
+
+    if (this.selectedCategory() === "all") {
+      return surveys;
     }
 
-    return this.expiredSurveys();
+    return surveys.filter((survey) => survey.category === this.selectedCategory());
+  });
+
+  allSurveys = computed(() => [...this.activeSurveys(), ...this.expiredSurveys()]);
+
+  categories = computed(() => {
+    const allCategories = this.allSurveys().map((survey) => survey.category);
+    return [...new Set(allCategories)];
   });
 
   async ngOnInit() {
@@ -38,5 +48,11 @@ export class SurveyOverview {
 
     const expiredSurveys = await this.surveyService.getExpiredSurveysData();
     this.expiredSurveys.set(expiredSurveys);
+  }
+
+  onCategoryChange(event: Event): void {
+    const target = event.target as HTMLSelectElement;
+    this.selectedCategory.set(target.value);
+    console.log(this.selectedCategory());
   }
 }
